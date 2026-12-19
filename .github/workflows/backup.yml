@@ -6,6 +6,8 @@ on:
   schedule:
     - cron: '0 4,5 * * *'   # 05:00 em Lisboa (inverno e verão)
     - cron: '20 * * * *'    # verificação de hora a hora (pedidos e nova tentativa)
+  push:
+    branches: [main]      # ao atualizar a rotina, corre logo uma verificação
   workflow_dispatch:
     inputs:
       mode:
