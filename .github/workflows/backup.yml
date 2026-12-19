@@ -1,0 +1,38 @@
+# Ferreira Control: cópias de segurança automáticas (grátis, GitHub Actions).
+# Corre de hora a hora: faz a cópia diária a partir das 05:00 de Lisboa (se ainda não houver)
+# e trata os pedidos feitos na app ("Fazer cópia agora" e "Repor").
+name: Cópias de segurança
+on:
+  schedule:
+    - cron: '0 4,5 * * *'   # 05:00 em Lisboa (inverno e verão)
+    - cron: '20 * * * *'    # verificação de hora a hora (pedidos e nova tentativa)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'run (normal), backup (forçar cópia) ou restore'
+        default: 'run'
+      id:
+        description: 'Para restore: id da cópia'
+        default: ''
+      restoreMode:
+        description: 'Para restore: merge (só repor) ou replace (repor exatamente)'
+        default: 'merge'
+concurrency: { group: backups, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --omit=dev --no-audit --no-fund
+      - run: node run.mjs
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MODE: ${{ inputs.mode || 'run' }}
+          RESTORE_ID: ${{ inputs.id }}
+          RESTORE_MODE: ${{ inputs.restoreMode }}
