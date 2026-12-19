@@ -10,3 +10,4 @@ Rotina automática (GitHub Actions) que copia toda a base de dados Firestore do 
 
 O acesso ao Firebase é feito sem chaves (Workload Identity Federation: o Google só confia neste repositório). Segredo necessário (Settings > Secrets and variables > Actions): `BACKUP_PASSPHRASE`, uma senha com pelo menos 16 caracteres.
 Não apague nem altere a senha `BACKUP_PASSPHRASE`: sem ela as cópias não podem ser abertas.
+
