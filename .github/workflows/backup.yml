@@ -18,7 +18,7 @@ on:
         description: 'Para restore: merge (só repor) ou replace (repor exatamente)'
         default: 'merge'
 concurrency: { group: backups, cancel-in-progress: false }
-permissions: { contents: write }
+permissions: { contents: write, id-token: write }
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -28,9 +28,15 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci --omit=dev --no-audit --no-fund
+      # Acesso ao Firebase sem chaves guardadas: o Google confia neste repositório (Workload Identity Federation).
+      - uses: google-github-actions/auth@v2
+        with:
+          project_id: gf-gestao
+          workload_identity_provider: projects/496001212191/locations/global/workloadIdentityPools/github/providers/ferreira-backups
+          service_account: fc-backups@gf-gestao.iam.gserviceaccount.com
       - run: node run.mjs
         env:
-          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+          GCLOUD_PROJECT: gf-gestao
           BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MODE: ${{ inputs.mode || 'run' }}

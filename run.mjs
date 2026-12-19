@@ -3,7 +3,7 @@
 // - Pedidos feitos na app (coleção sysRequests): "Fazer cópia agora" e "Repor".
 // - Ficheiros cifrados (AES-256-GCM) guardados como "releases" deste repositório privado.
 // - Retenção das automáticas: 30 diárias, 12 semanais, 12 mensais.
-// Segredos do repositório: FIREBASE_SA (chave JSON da conta de serviço) e BACKUP_PASSPHRASE.
+// Acesso ao Firebase pela Workload Identity Federation (sem chave). Segredo do repositório: BACKUP_PASSPHRASE.
 import { initializeApp, cert } from 'firebase-admin/app';
 import { getFirestore, Timestamp, GeoPoint, DocumentReference, FieldValue } from 'firebase-admin/firestore';
 import { getAuth } from 'firebase-admin/auth';

@@ -8,5 +8,5 @@ Rotina automática (GitHub Actions) que copia toda a base de dados Firestore do 
 - Se uma execução falhar, o GitHub envia um email ao dono do repositório e a app mostra um alerta.
 - Repor também pode ser feito aqui: Actions > Cópias de segurança > Run workflow, modo `restore`, com o id da cópia.
 
-Segredos necessários (Settings > Secrets and variables > Actions): `FIREBASE_SA` e `BACKUP_PASSPHRASE`.
+O acesso ao Firebase é feito sem chaves (Workload Identity Federation: o Google só confia neste repositório). Segredo necessário (Settings > Secrets and variables > Actions): `BACKUP_PASSPHRASE`, uma senha com pelo menos 16 caracteres.
 Não apague nem altere a senha `BACKUP_PASSPHRASE`: sem ela as cópias não podem ser abertas.
